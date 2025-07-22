@@ -71,12 +71,12 @@ def get_image_dict(annos, mode='name2id'):
     return img_dict
 
 if __name__ == "__main__":
-    # exp_path = '/home/zhangyan/mmdetection/work_dir/atss_swins_fpn_qls/dp'
-    exp_path = '/home/zhangyan/data/RGBTDronePerson'
-    data_path = '/home/zhangyan/data/RGBTDronePerson'
+    # exp_path = '../../../mmdetection/work_dir/atss_swins_fpn_qls/dp'
+    exp_path = '../../../data/RGBTDronePerson'
+    data_path = '../../../data/RGBTDronePerson'
     # json_path = os.path.join(exp_path, 'baseline_t2v.bbox.json')
-    gt_json_path = '/home/zhangyan/data/RGBTDronePerson/val_thermal.json'
-    # json_path = '/home/zhangyan/mmdetection/atss_swin_qls_vv.bbox.json'
+    gt_json_path = '../../../data/RGBTDronePerson/val_thermal.json'
+    # json_path = '../../../mmdetection/atss_swin_qls_vv.bbox.json'
     out_path = os.path.join(exp_path, 'vis') #结果放的地址
     # out_path = os.path.join(data_path, 'labeled_train_img')
 

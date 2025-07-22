@@ -57,12 +57,12 @@ def filterout_dark(filename, dataset='dv'):
             return False
 
 if __name__ == '__main__':
-    work_dir = '/home/zhangyan/mmdetection/work_dir/atss_swint_fpn_qls_swa_mtbc2/dp'
+    work_dir = '../../work_dir/atss_swint_fpn_qls_swa_mtbc2/dp'
     pred_filepath = os.path.join(work_dir, 'data/new_data_23topk10000mtbc.pkl')
-    # pred_filepath = '/home/zhangyan/data/RGBTDronePerson/sub_train_thermal.json'
+    # pred_filepath = '../../../data/RGBTDronePerson/sub_train_thermal.json'
     pred_file = open(pred_filepath, 'rb')
-    # gt_jsonfile = open('/home/zhangyan/data/DroneVehicle/train_visible_shift.json', 'rb')
-    gt_jsonfile = open('/home/zhangyan/data/RGBTDronePerson/sub_train_visible.json', 'rb')
+    # gt_jsonfile = open('../../../data/DroneVehicle/train_visible_shift.json', 'rb')
+    gt_jsonfile = open('../../../data/RGBTDronePerson/sub_train_visible.json', 'rb')
     output_file = open(os.path.join(work_dir, 'dist_'+os.path.split(pred_filepath)[-1]), 'wb')
 
     pred_type = os.path.splitext(pred_filepath)[-1]

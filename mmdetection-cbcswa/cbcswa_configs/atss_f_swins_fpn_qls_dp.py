@@ -16,7 +16,7 @@ model = dict(
         drop_rate=0.2,
         out_indices=(0, 1, 2, 3),
         convert_weights=True,
-        init_cfg=dict(type='Pretrained', checkpoint='/home/zhangyan/ckpt/swin_small_patch4_window7_224_22k.pth'),
+        init_cfg=dict(type='Pretrained', checkpoint='/home/user/ckpt/swin_small_patch4_window7_224_22k.pth'),
         ),
     neck=dict(
         type='FPN',
@@ -73,7 +73,7 @@ model = dict(
 
 # dataset settings
 dataset_type = 'DronePerson'
-data_root = '/home/zhangyan/data/RGBTDronePerson/'
+data_root = '/home/user/data/RGBTDronePerson/'
 img_norm_cfg = dict(
     mean_list=([115.37, 121.82, 122.63], [93.10, 93.10, 93.10]),
     std_list=([85.13, 89.01, 88.27], [50.24, 50.24, 50.24]), to_rgb=True)
