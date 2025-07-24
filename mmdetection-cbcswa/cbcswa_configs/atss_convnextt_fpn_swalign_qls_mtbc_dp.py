@@ -109,7 +109,7 @@ model = dict(
 
 # dataset settings
 dataset_type = 'DronePerson'
-data_root = '/home/zhangyan/data/RGBTDronePerson/'
+data_root = '/home/user/data/RGBTDronePerson/'
 img_norm_cfg = dict(
     mean_list=([115.37, 121.82, 122.63], [93.10, 93.10, 93.10]),
     std_list=([85.13, 89.01, 88.27], [50.24, 50.24, 50.24]), to_rgb=True)
@@ -181,11 +181,11 @@ custom_hooks = [
         dict(type='SetEpochInfoHook'),
         dict(type='SetInnerIterInfoHook'),
         dict(type='MTBCUpdateHook', momentum=0.0003),
-        dict(type='UpdateDataHook', save_path='/home/zhangyan/mmdetection/work_dir/atss_convnextt_fpn_qls_swa_mtbc/dp/data',
-            # load_from='/home/zhangyan/mmdetection/work_dir/atss_r50_fpn_qls_swa_mtbc/dp/data/new_data_2.pkl',
+        dict(type='UpdateDataHook', save_path='/home/user/mmdetection/work_dir/atss_convnextt_fpn_qls_swa_mtbc/dp/data',
+            # load_from='/home/user/mmdetection/work_dir/atss_r50_fpn_qls_swa_mtbc/dp/data/new_data_2.pkl',
             ),
 ]
 
-load_from = '/home/zhangyan/ckpt/pretrained_reference_model_bchead_wtc.pth'
+load_from = '/home/user/ckpt/pretrained_reference_model_bchead_wtc.pth'
 
-work_dir = 'work_dir/atss_convnextt_fpn_qls_swa_mtbc/dp'
+work_dir = 'work_dirs/atss_convnextt_fpn_qls_swa_mtbc/dp'

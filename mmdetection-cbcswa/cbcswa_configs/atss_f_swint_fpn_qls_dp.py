@@ -149,4 +149,4 @@ runner = dict(type='EpochBasedRunner', max_epochs=24)
 #     use_fp16=True,
 # )
 
-work_dir = 'work_dir/atss_f_swint_fpn_qls/dp'
+work_dir = 'work_dirs/atss_f_swint_fpn_qls/dp'

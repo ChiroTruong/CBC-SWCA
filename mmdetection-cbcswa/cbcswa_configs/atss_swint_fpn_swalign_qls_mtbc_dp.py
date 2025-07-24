@@ -21,7 +21,7 @@ model = dict(
         out_indices=(0, 1, 2, 3),
         with_cp=False,
         convert_weights=True,
-        init_cfg=dict(type='Pretrained', checkpoint='/home/aaai2026_4269/ckpt/swin_tiny_patch4_window7_224.pth'),
+        init_cfg=dict(type='Pretrained', checkpoint='/home/user/ckpt/swin_tiny_patch4_window7_224.pth'),
         ),
     neck=dict(
         type='FPN',
@@ -115,7 +115,7 @@ model = dict(
 
 # dataset settings
 dataset_type = 'DronePerson'
-data_root = '/home/aaai2026_4269/data/RGBTDronePerson/'
+data_root = '/home/user/data/RGBTDronePerson/'
 img_norm_cfg = dict(
     mean_list=([115.37, 121.82, 122.63], [93.10, 93.10, 93.10]),
     std_list=([85.13, 89.01, 88.27], [50.24, 50.24, 50.24]), to_rgb=True)
@@ -183,15 +183,15 @@ runner = dict(type='EpochBasedRunner', max_epochs=24)
 #     use_fp16=True,
 # )
 
-work_dir = 'work_dir/atss_swint_fpn_qls_swa_mtbc/dp'
+work_dir = 'work_dirs/atss_swint_fpn_qls_swa_mtbc/dp'
 custom_hooks = [
         dict(type='SetEpochInfoHook'),
         dict(type='SetInnerIterInfoHook'),
         dict(type='MTBCUpdateHook', momentum=0.0003),
         dict(type='UpdateDataHook', save_path=work_dir+'/data',
-            # load_from='/home/aaai2026_4269/mmdetection/work_dir/atss_swins_fpn_qls_swf_mtbc/dp/data/new_data_20newqua10100atmtbc.pkl',
+            # load_from='/home/user/mmdetection/work_dir/atss_swins_fpn_qls_swf_mtbc/dp/data/new_data_20newqua10100atmtbc.pkl',
             ),
 ]
 
-load_from = '/home/aaai2026_4269/ckpt/swint_pretrained_reference_model_bchead_wtc.pth'
-# resume_from = '/home/aaai2026_4269/mmdetection/work_dir/atss_swins_fpn_qls_swa_mtbc/dp/epoch_1.pth'
+load_from = '/home/user/ckpt/swint_pretrained_reference_model_bchead_wtc.pth'
+# resume_from = '/home/user/mmdetection/work_dir/atss_swins_fpn_qls_swa_mtbc/dp/epoch_1.pth'

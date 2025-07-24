@@ -175,7 +175,7 @@ runner = dict(type='EpochBasedRunner', max_epochs=24)
 #     use_fp16=True,
 # )
 
-work_dir = 'work_dir/atss_r50_fpn_qls_swa_mtbc/dp'
+work_dir = 'work_dirs/atss_r50_fpn_qls_swa_mtbc/dp'
 custom_hooks = [
         dict(type='SetEpochInfoHook'),
         dict(type='SetInnerIterInfoHook'),
