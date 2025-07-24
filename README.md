@@ -47,7 +47,7 @@ python tools/train.py cbcswa_configs/atss_f_swins_fpn_qls_dp.py
 python tools/train.py cbcswa_configs/atss_swins_fpn_swalign_qls_mtbc_dp.py
 ```
 ### Training Log
-See log files in the directory "work_dir".
+See log files in the directory "work_dirs".
 
 ### Evaluate aSim Between Corrected GTs and Real GTs
 Corrected GTs are saved to the "data" directory under the corresponding work directory every epoch. 

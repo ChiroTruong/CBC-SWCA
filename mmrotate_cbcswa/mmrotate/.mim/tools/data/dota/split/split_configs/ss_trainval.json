@@ -1,0 +1,30 @@
+{
+  "nproc": 10,
+  "img_dirs": [
+    "/home/zhangyan/data/DOTA/train/images/",
+    "/home/zhangyan/data/DOTA/val/images/"
+  ],
+  "ann_dirs": [
+    "/home/zhangyan/data/DOTA/train/labelTxt/",
+    "/home/zhangyan/data/DOTA/val/labelTxt/"
+  ],
+  "sizes": [
+    1024
+  ],
+  "gaps": [
+    200
+  ],
+  "rates": [
+    1.0
+  ],
+  "img_rate_thr": 0.6,
+  "iof_thr": 0.7,
+  "no_padding": false,
+  "padding_value": [
+    104,
+    116,
+    124
+  ],
+  "save_dir": "/home/zhangyan/data/split_ss_dota/trainval/",
+  "save_ext": ".png"
+}

@@ -1,0 +1,128 @@
+_base_ = [
+    # '../configs/_base_/schedules/schedule_1x.py',
+    # '../configs/_base_/default_runtime.py',
+    '../configs/rotated_retinanet/rotated_retinanet_obb_r50_fpn_1x_dota_le90.py'
+]
+angle_version = 'le90'
+model = dict(
+    type='RotatedRetinaNetF',
+    backbone=dict(
+        _delete_=True,
+        type='SwinTransformer',
+        pretrain_img_size=224, 
+        embed_dims=96,
+        depths=[2, 2, 6, 2],
+        num_heads=[3, 6, 12, 24],
+        window_size=7,
+        mlp_ratio=4,
+        qkv_bias=True,
+        qk_scale=None,
+        drop_rate=0.,
+        attn_drop_rate=0.,
+        drop_path_rate=0.2,
+        patch_norm=True,
+        out_indices=(0, 1, 2, 3),
+        with_cp=False,
+        convert_weights=True,
+        init_cfg=dict(type='Pretrained', checkpoint='/home/aaai2026_4269/ckpt/swin_tiny_patch4_window7_224.pth'),
+        ),
+    neck=dict(
+        type='FPN',
+        in_channels=[96, 192, 384, 768],
+        out_channels=256,
+        start_level=1,
+        add_extra_convs='on_input',
+        num_outs=5),
+    bbox_head=dict(
+        type='RotatedATSSQHead',
+        num_classes=5,
+        in_channels=256,
+        anchor_generator=dict(
+            type='RotatedAnchorGenerator',
+            octave_base_scale=4,
+            scales_per_octave=1,
+            ratios=[1.0],
+            strides=[8, 16, 32, 64, 128])),
+    train_cfg=dict(
+        assigner=dict(
+            _delete_=True,
+            type='QLSObbAssigner',
+            topk=9,
+            alpha=0.8,
+            angle_version=angle_version,
+            iou_calculator=dict(type='RBboxOverlaps2D', mode='iou')),
+        allowed_border=-1,
+        pos_weight=-1,
+        debug=False
+            ),
+    test_cfg=dict(
+        nms_pre=2000,
+        min_bbox_size=0,
+        score_thr=0.05,
+        nms=dict(iou_thr=0.1),
+        max_per_img=2000))
+
+dataset_type = 'DroneVehicleR'
+data_root = '/home/aaai2026_4269/data/DroneVehicle/'
+img_norm_cfg = dict(
+    mean_list=([161.05, 160.62, 159.68], [187.02, 187.02, 187.02]),
+    std_list=([98.49, 98.22, 98.53], [74.67, 74.67, 74.67]), to_rgb=True)
+train_pipeline = [
+    dict(type='LoadImagePairFromFile', spectrals=('visible_cropped', 'thermal_cropped')),
+    dict(type='LoadAnnotations', with_bbox=True),
+    dict(type='RResize', img_scale=(640, 512)),
+    dict(
+        type='RRandomFlip',
+        flip_ratio=[0.25, 0.25, 0.25],
+        direction=['horizontal', 'vertical', 'diagonal'],
+        version=angle_version),
+    dict(type='MultiNormalize', **img_norm_cfg),
+    dict(type='Pad', size_divisor=32),
+    dict(type='DefaultFormatBundle'),
+    dict(type='Collect', keys=['img', 'gt_bboxes', 'gt_labels'])
+]
+test_pipeline = [
+    dict(type='LoadImagePairFromFile', spectrals=('visible_cropped', 'thermal_cropped')),
+    dict(
+        type='MultiScaleFlipAug',
+        img_scale=(640, 512),
+        flip=False,
+        transforms=[
+            dict(type='RResize'),
+            dict(type='MultiNormalize', **img_norm_cfg),
+            dict(type='Pad', size_divisor=32),
+            dict(type='DefaultFormatBundle'),
+            dict(type='Collect', keys=['img'])
+        ])
+]
+
+data = dict(
+    samples_per_gpu=8,
+    workers_per_gpu=8,
+    train=dict(
+        type=dataset_type,
+        ann_file=data_root + 'train/thermal_label_dota',
+        img_prefix=data_root + 'train/',
+        pipeline=train_pipeline,
+        version=angle_version),
+    val=dict(
+        type=dataset_type,
+        ann_file=data_root + 'test/thermal_label_dota',
+        img_prefix=data_root + 'test/',
+        pipeline=test_pipeline,
+        version=angle_version),
+    test=dict(
+        type=dataset_type,
+        ann_file=data_root + 'test/thermal_label_dota',
+        img_prefix=data_root + 'test/',
+        pipeline=test_pipeline,
+        version=angle_version))
+evaluation = dict(interval=1, metric='mAP')
+optimizer = dict(_delete_=True, type='AdamW', lr=0.0001, betas=(0.9, 0.999), weight_decay=0.05,
+                 paramwise_cfg=dict(custom_keys={'absolute_pos_embed': dict(decay_mult=0.),
+                                                 'relative_position_bias_table': dict(decay_mult=0.),
+                                                 'norm': dict(decay_mult=0.)}))
+lr_config = dict(step=[16, 22])
+runner = dict(type='EpochBasedRunner', max_epochs=24)
+
+# resume_from = '/home/aaai2026_4269/mmrotate/work_dirs/rotated_atss_f_obb_swins_fpn_qls_1x_dv_le90/epoch_21.pth'
