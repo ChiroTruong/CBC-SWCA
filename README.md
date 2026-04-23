@@ -1,4 +1,4 @@
-# Code of AAAI 2026 submission 4269
+# Official Code for Learning to Correct Cross-Modality Bounding Box Shifts in Drone-Based RGBT Object Detection
 The directory mmdetection-cbcswa is the implementation for horizontal object detection (HBB). Experiments on the RGBTDronePerson dataset are conducted under the mmdetection framework.
 
 The directory mmrotate-cbcswa is the implementation for oriented object detection (OBB). Experiments on the DroneVehicle dataset are conducted under the mmrotate framework.
