@@ -35,6 +35,6 @@ __all__ = [
     'build_dataset', 'replace_ImageToTensor', 'get_loading_pipeline',
     'NumClassCheckHook', 'CocoPanopticDataset', 'MultiImageMixDataset',
     'OpenImagesDataset', 'OpenImagesChallengeDataset', 'Objects365V1Dataset',
-    'Objects365V2Dataset', 'OccludedSeparatedCocoDataset', 'NOAA', 'NOAAPair'
+    'Objects365V2Dataset', 'OccludedSeparatedCocoDataset', 'NOAA', 'NOAAPair',
     'VTUAVdet', 'DronePerson', 'VTUAVdet_S', 'RTDOD', 'DroneVehicle', 'SARDetDataset'
 ]

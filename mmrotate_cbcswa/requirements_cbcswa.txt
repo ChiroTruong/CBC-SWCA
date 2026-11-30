@@ -1,0 +1,29 @@
+# requirements_cbcswa.txt  -- CBC-SWCA (Python 3.8)
+# NOTE: mmdet is NOT installed from PyPI. The repo ships its own modified mmdet
+# (CBC-SWCA/mmdetection_cbcswa) with the MTBC hooks and the RGBT pipelines.
+# Install it with:  pip install -v -e ./mmdetection_cbcswa --no-deps
+#
+# Option A: torch 1.13.1 + cu117 (works on sm_86 and, via PTX/cu117, on sm_89 / L40S)
+# If you hit "no kernel image is available", use requirements_cbcswa_cu118.txt.
+
+--extra-index-url https://download.pytorch.org/whl/cu117
+-f https://download.openmmlab.com/mmcv/dist/cu117/torch1.13/index.html
+--only-binary=mmcv-full
+
+torch==1.13.1+cu117
+torchvision==0.14.1+cu117
+
+mmcv-full==1.7.1
+
+numpy<1.24
+scipy<1.11
+matplotlib
+six
+terminaltables
+pycocotools
+cython
+e2cnn
+opencv-python<4.9
+yapf==0.40.1
+protobuf<4
+tensorboard

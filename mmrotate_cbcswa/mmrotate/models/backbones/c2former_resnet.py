@@ -8,7 +8,6 @@ import einops
 from ..builder import ROTATED_BACKBONES
 from .ts_resnet import TwoStreamResNet
 
-@ROTATED_BACKBONES.register_module()
 class C2FormerResNet(TwoStreamResNet):
     def __init__(self,
                  fmap_size=(56, 56),

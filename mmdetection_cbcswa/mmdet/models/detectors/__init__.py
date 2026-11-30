@@ -62,7 +62,7 @@ __all__ = [
     'VFNet', 'DETR', 'TridentFasterRCNN', 'SparseRCNN', 'SCNet', 'SOLO',
     'SOLOv2', 'DeformableDETR', 'AutoAssign', 'YOLOF', 'CenterNet', 'YOLOX',
     'TwoStagePanopticSegmentor', 'PanopticFPN', 'QueryInst', 'LAD', 'TOOD',
-    'MaskFormer', 'DDOD', 'Mask2Former', 'ATSSKD', 'MyATSS',
+    'MaskFormer', 'DDOD', 'Mask2Former',
     'QueryDet', 'SingleStageDetectorF', 'ATSSF',
     'SingleStageDetectorBCSW','SingleStageDetectorMTBCSW', 'ATSSBCSW', 'ATSSMTBCSW',
 ]

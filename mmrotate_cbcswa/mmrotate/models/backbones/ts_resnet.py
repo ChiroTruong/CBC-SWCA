@@ -308,7 +308,6 @@ class Bottleneck(nn.Module):
 
         return out
 
-@ROTATED_BACKBONES.register_module()
 class TwoStreamResNet(BaseModule):
     """TwoStreamResNet backbone.
 
